@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Page background: light gray-blue #F3F6F8 */
+    --background: 0.966 0.008 234;
+    /* Main foreground: dark navy text */
+    --foreground: 0.18 0.03 245;
+
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 245;
+
+    /* Popover: white */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 245;
+
+    /* Primary accent: blue #2F6FED */
+    --primary: 0.52 0.18 258;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: lighter gray-blue */
+    --secondary: 0.93 0.012 234;
+    --secondary-foreground: 0.3 0.04 245;
+
+    /* Muted: subtle gray */
+    --muted: 0.94 0.008 234;
+    --muted-foreground: 0.55 0.02 240;
+
+    /* Accent: highlight */
+    --accent: 0.92 0.015 234;
+    --accent-foreground: 0.3 0.04 245;
+
+    /* Destructive: red */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+
+    /* Borders */
+    --border: 0.88 0.012 234;
+    --input: 0.88 0.012 234;
+    --ring: 0.52 0.18 258;
+
+    /* Charts */
+    --chart-1: 0.52 0.18 258;
+    --chart-2: 0.65 0.15 145;
+    --chart-3: 0.72 0.19 55;
+    --chart-4: 0.62 0.22 22;
+    --chart-5: 0.58 0.2 290;
+
+    /* Sidebar: deep navy #0B1626 to #0F2238 */
+    --sidebar: 0.16 0.04 252;
+    --sidebar-foreground: 0.88 0.015 234;
+    --sidebar-primary: 0.52 0.18 258;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.04 252;
+    --sidebar-accent-foreground: 0.95 0.01 234;
+    --sidebar-border: 0.25 0.04 252;
+    --sidebar-ring: 0.52 0.18 258;
+
+    /* Custom semantic tokens */
+    --crm-navy: 0.14 0.05 254;
+    --crm-navy-light: 0.19 0.05 252;
+    --crm-blue: 0.52 0.18 258;
+    --crm-blue-light: 0.72 0.12 250;
+    --crm-green: 0.62 0.16 145;
+    --crm-amber: 0.75 0.15 70;
+    --crm-red: 0.6 0.22 22;
+    --crm-page-bg: 0.966 0.008 234;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground));
+  }
+}
